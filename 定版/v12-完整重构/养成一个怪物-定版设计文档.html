@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>养成一个怪物 · 定版设计文档 v12</title>
+<style>
+:root{--bg:#0b0d12;--card:#141821;--line:#26303f;--gold:#d8b56a;--jade:#6fcf97;
+      --dim:#8b95a5;--red:#d96a4a;--blue:#6fa8dc;--pur:#a97fd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e6e2d8;
+     font-family:-apple-system,"PingFang SC","Microsoft YaHei",serif;
+     line-height:1.85;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:34px 20px 90px}
+h1{font-size:27px;color:var(--gold);letter-spacing:2px;text-align:center;margin:0 0 6px}
+.sub{color:var(--dim);font-size:13px;text-align:center;margin-bottom:8px}
+h2{font-size:19px;color:var(--gold);border-left:3px solid var(--gold);
+   padding-left:10px;margin:42px 0 14px}
+h3{font-size:16px;color:#e0d3ae;margin:26px 0 8px}
+h4{font-size:14.5px;color:#cdbf9c;margin:20px 0 6px}
+p{margin:9px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#1b2230;color:var(--gold);font-weight:normal}
+ul,ol{padding-left:24px}li{margin:5px 0}
+pre{background:#0f1218;border:1px solid var(--line);padding:12px;overflow-x:auto;
+    font-size:12px;line-height:1.65;color:#c8cdd6}
+code{background:#161b26;padding:1px 5px;border-radius:2px;font-size:.92em;color:#e8d9ac}
+pre code{background:none;padding:0;color:inherit}
+blockquote{border-left:3px solid #3d4a5f;background:#11151d;margin:12px 0;
+           padding:8px 16px;color:#c9cfda}
+blockquote p{margin:6px 0}
+a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+.toc{background:var(--card);border:1px solid var(--line);padding:12px 18px;margin:26px 0}
+.toc b{color:var(--gold);font-size:13px;letter-spacing:1px}
+.toc ul{list-style:none;padding-left:0;columns:2;column-gap:26px;font-size:12.5px}
+.toc li{margin:4px 0}
+.toc a{color:#b9c2d0;border:none}
+.toc a:hover{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);padding:14px 16px;margin:18px 0}
+.card p{margin:5px 0;font-size:13px;color:#b9c2d0}
+</style></head><body><div class="wrap">
+<h1>养成一个怪物 · 定版设计文档 v12</h1>
+<p class="sub">修仙题材 · 单角色卡池构筑对战 · PC / Steam ｜ 8 人同局 ｜ 单局 30 分钟</p>
+<div class="card"><p>类型立场：<b>自走棋 + 卡牌 + 像素风 + PC</b></p><p>核心：<b>技能卡是承载和链接一切的绝对核心</b>；英雄是空白载体；无信使。</p></div>
+<div class="toc"><b>目录</b><ul><li><a href="#s-一-游戏是什么">一、游戏是什么</a></li><li><a href="#s-二-核心玩法与流程">二、核心玩法与流程</a></li><li><a href="#s-三-已设计的元素-本版共-6-大系统-4-类卡">三、已设计的元素（本版共 6 大系统 + 4 类卡）</a></li><li><a href="#s-四-核心机制">四、核心机制</a></li><li><a href="#s-五-三个特殊英雄-用户灵光一闪">五、三个特殊英雄（用户灵光一闪）</a></li><li><a href="#s-六-PVE-副本-双解锁线">六、PVE 副本（双解锁线）</a></li><li><a href="#s-七-我最推荐的一个-build-例子">七、我最推荐的一个 build 例子</a></li><li><a href="#s-八-设计与校验纪律">八、设计与校验纪律</a></li><li><a href="#s-附录-文档族索引">附录：文档族索引</a></li></ul></div>
+<hr>
+
+<h2 id="s-一-游戏是什么">一、游戏是什么</h2>
+
+<p><b>一句话</b>：把一副共享卡池里的技能卡，提前组装进你这一世的身体，看它自己把对面打死。</p>
+
+<p><b>三个参照系</b>（取自《深度细节-杀戮尖塔》《深度细节-小冰冰传奇与刀塔传奇》《深度细节-Dota自走棋》）：</p>
+
+<table>
+<tr><th>参照</th><th>相似</th><th>不同（我们的差异）</th></tr>
+<tr><td>杀戮尖塔</td><td>卡牌即技能、英雄是载体、1v1</td><td>它手动出牌，我们<b>提前组装、战斗自动释放</b></td></tr>
+<tr><td>小冰冰传奇</td><td>靠充能自动释放大招</td><td>它只大招，我们<b>全技能自动释放</b></td></tr>
+<tr><td>Dota 自走棋</td><td>共享池、费用档、3合1升星、利息、双标签羁绊、8人同局</td><td><b>棋子换成技能卡</b>，无棋盘站位、无信使</td></tr>
+</table>
+
+<p>再加两个附属参考：《月圆之夜》的装备卡（附属核心）、《大巴扎》的独立物品充能时间线。</p>
+
+<hr>
+
+<h2 id="s-二-核心玩法与流程">二、核心玩法与流程</h2>
+
+<h3 id="s-2-1-开局-60-秒">2.1 开局（60 秒）</h3>
+
+<pre><code>抽世界（12 选 1，全场公开） → 抽道统板子（12 门 BAN 4 剩 8）
+→ 选转世英雄（12 个，3 天赋 + 1 神通） → 8 人上桌</code></pre>
+
+<h3 id="s-2-2-每回合-55-秒-共-36-回合">2.2 每回合（55 秒，共 36 回合）</h3>
+
+<pre><code>① 结算/收入：基础 5 金 + 利息(每10金+1，上限+5) + 连胜连败 + 胜利奖励；全场预算 370 金
+② 备战 25 秒（玩家输入）：
+   - 商店 5 张技能卡，2 金刷新，可锁定
+   - 买卡（池−1）/ 卖卡（回池，星级卡按合成前张数回收：2★回3、3★回9）
+   - 3 合 1 升星（白绿蓝紫需 9 张 1★ 升 3★，低库存用命数结晶补；橙卡 3 张即满星 ×2.4）
+   - 买经验 → 英雄升级 → 解锁技能槽/装备槽
+   - 把卡装入 9 技能槽 + 3 备选槽 + 6 装备槽
+   - 道统羁绊结算（按 1/2/4 概率额外出卡）+ 道行结算
+③ 战斗（零输入，自动）：
+   - 每卡独立充能条，满即自动释放（充能速度可被英雄/道统/世界修正）
+   - 1v1 配对对战，25 秒或一方战斗血归零结束
+   - 战败按对方上阵卡的质量×数量扣玩家命数；命数≤0 出局</code></pre>
+
+<p><b>回合构成</b>：9 PVE（野怪爆装备）+ 27 人战 + R10/R20/R30 机缘三选一。</p>
+
+<hr>
+
+<h2 id="s-三-已设计的元素-本版共-6-大系统-4-类卡">三、已设计的元素（本版共 6 大系统 + 4 类卡）</h2>
+
+<table>
+<tr><th>#</th><th>元素</th><th>规模</th><th>详细文档</th></tr>
+<tr><td>1</td><td><b>世界</b></td><td>12 个，每个带炉石式机变（发现/复制/变形/随机目标/揭秘）</td><td><code>01-世界机制.md</code></td></tr>
+<tr><td>2</td><td><b>英雄</b>（天赋+神通）</td><td>12 个（9 常规 + 3 特殊），每个 3 天赋 + 1 神通</td><td><code>02-英雄设计.md</code></td></tr>
+<tr><td>3</td><td><b>机缘</b></td><td>20 条（5 类 × 4），每 10 回合三选一</td><td><code>03-机缘与奇遇.md</code></td></tr>
+<tr><td>4</td><td><b>奇遇</b></td><td>12 道统专属，每个三选一（全带代价、至少一动池）+ 五档吉凶</td><td><code>03-机缘与奇遇.md</code></td></tr>
+<tr><td>5</td><td><b>技能卡</b></td><td>183 卡种（180 进池 + 3 本命技不进池），12 道统 × 3 典故组 × 5 张</td><td><code>05-技能卡库.md</code></td></tr>
+<tr><td>6</td><td><b>装备卡</b></td><td>72 件（武器/防具/饰品/法宝各18），打野怪爆，6 装备槽</td><td><code>04-装备卡.md</code></td></tr>
+<tr><td>7</td><td><b>道统 &amp; 流派</b></td><td>12 道统（纵轴）+ 16 流派（横轴），纵横双向 build</td><td>v11 系列文档</td></tr>
+<tr><td>8</td><td><b>PVE 副本</b></td><td>8 个，每关 boss 卡匹配该关道统/流派且高强；双解锁线</td><td><code>06-PVE副本.md</code></td></tr>
+<tr><td>9</td><td><b>数值均衡</b></td><td>树枝均衡复算</td><td><code>07-数值均衡.md</code></td></tr>
+<tr><td>10</td><td>流程机制 / 玩法机制</td><td>已定（本文件第二、四章）</td><td>本文档</td></tr>
+</table>
+
+<hr>
+
+<h2 id="s-四-核心机制">四、核心机制</h2>
+
+<h3 id="s-4-1-纵横双轴-build-的核心">4.1 纵横双轴（build 的核心）</h3>
+
+<table>
+<tr><th>轴</th><th>内容</th><th>断点</th><th>效果</th></tr>
+<tr><td><b>道统（纵轴）</b></td><td>12 门：佛魔神道仙妖鬼巫 + 寻仙问道铸剑炼丹</td><td>羁绊 1/2/4；道行 3 阶</td><td>出卡率 + 战力 + 道行阶级（本命机制）</td></tr>
+<tr><td><b>流派（横轴）</b></td><td>16 派：8 战斗 + 8 特色</td><td>大 3/6/9、小 2/4、组合 3+3</td><td>战斗规则，9 档质变换打法</td></tr>
+</table>
+
+<p>一张卡同时带道统与流派标签。玩家在纵向（养多深）与横向（铺多广）同时构筑。</p>
+
+<h3 id="s-4-2-道行与命数-两个不同的东西">4.2 道行与命数（两个不同的东西）</h3>
+
+<table>
+<tr><th>概念</th><th>定义</th><th>变化</th></tr>
+<tr><td><b>道行</b></td><td>道统修为：用过该道统卡对战一场后，按星级/品质/数量增长</td><td>只增不减；达「入室」(≥90) 解锁本命机制与道统奇遇</td></tr>
+<tr><td><b>命数</b></td><td>玩家全局血：战败按对方卡质量×数量扣减</td><td>可减；≤0 出局</td></tr>
+<tr><td><b>英雄战斗血</b></td><td>英雄单场战斗的生存值</td><td>每场重置，归零只判本场负</td></tr>
+</table>
+
+<p><b>道行增长</b>：<code>ΔTao = Σ(卡基础 × 星级系数1/2/4 × 品质系数白1/绿1.5/蓝2/紫3/橙4) × 数量系数</code>。阶级：初窥(0–29)/登堂(30–89)/入室(≥90)。</p>
+
+<h3 id="s-4-3-卡槽系统">4.3 卡槽系统</h3>
+
+<table>
+<tr><th>槽</th><th>数量</th><th>用途</th></tr>
+<tr><td>技能槽</td><td>默认 9（3 释放 + 6 被动）</td><td>参战，充能自动释放</td></tr>
+<tr><td>备选槽</td><td>默认 3</td><td>囤卡升星、卡他人牌、备选构筑（不参战）</td></tr>
+<tr><td>装备槽</td><td>默认 6</td><td>装备卡，额外独立，打野怪爆出</td></tr>
+</table>
+
+<p>世界/奇遇/道统可扩槽；硬上限技能槽 10、备选槽 6、装备槽 6。</p>
+
+<h3 id="s-4-4-充能自动释放-借鉴大巴扎-小冰冰">4.4 充能自动释放（借鉴大巴扎/小冰冰）</h3>
+
+<p>每张主动卡一条独立充能条：<code>rate = BASE × quality × star × Σ(modifiers)</code>，满即自动释放，同源排队、异源并行。三类加速源（英雄/道统/世界）共用统一 <b>Modifier 契约</b>（钩子/条件/修正量/代价/范围/叠加/排除）。核心状态：Charge/Haste/Slow/Freeze。</p>
+
+<h3 id="s-4-5-七类随机性">4.5 七类随机性</h3>
+
+<p>共享卡池 · 世界机变 · 机缘 · 奇遇 · 英雄技能 · 道行 · 装备掉落。其中世界机变每局 6 次主事件（R3/R9/R15/R21/R27/R33）+ 每回合副事件≤20%。</p>
+
+<h3 id="s-4-6-共享卡池与买卖">4.6 共享卡池与买卖</h3>
+
+<p>买卡池−1，卖卡回池；星级卡按合成前张数回池（2★回3、3★回9），但退款收 20% 洗牌税；结晶补的部分卖出不回池。三特殊英雄吞卡（转化/升级）也从池扣，最多占 21/600 张（技能池真实扣减 12 张）。</p>
+
+<hr>
+
+<h2 id="s-五-三个特殊英雄-用户灵光一闪">五、三个特殊英雄（用户灵光一闪）</h2>
+
+<table>
+<tr><th>英雄</th><th>专属道统/流派</th><th>特殊能力</th><th>代价</th></tr>
+<tr><td><b>哪吒</b></td><td>莲华 / 法宝</td><td>本命装备「火尖枪」，不可卸下，吞同级装备卡升级</td><td>莲华保命时强制卸下其余装备回池</td></tr>
+<tr><td><b>孙悟空</b></td><td>灵台 / 变化</td><td>本命技能「七十二变」，全局唯一，吞技能卡得形态</td><td>被吞的卡不能同时上场</td></tr>
+<tr><td><b>太上老君</b></td><td>兜率 / 炼化</td><td>神通=吞技能卡转化为兜率专属卡（卡池外 build）</td><td><b>没有大招</b>，3 释放槽永久封印</td></tr>
+</table>
+
+<p>专属道统/流派平行叠加于主线 12/16，不进 BAN 池、不新增卡种。</p>
+
+<hr>
+
+<h2 id="s-六-PVE-副本-双解锁线">六、PVE 副本（双解锁线）</h2>
+
+<p>8 个副本（默认 4 + 解锁 4），每关 boss 与小兵用的卡<b>100% 匹配该关道统/流派且高强</b>（如 D1 蓬莱渡用寻仙「童男女数千」、D6 九霄雷泽用神「丰隆降」）。</p>
+
+<table>
+<tr><th>解锁线</th><th>借鉴</th><th>玩法</th></tr>
+<tr><td>组装解锁线</td><td>炉石组卡</td><td>用自己攒的 9 技能卡 + 6 装备卡，满足道统卡数与战力门槛逐关解锁</td></tr>
+<tr><td>肉鸽闯关线</td><td>杀戮尖塔</td><td>从零进入，7 层推进，每层本关道统卡三选一，死亡重来</td></tr>
+</table>
+
+<hr>
+
+<h2 id="s-七-我最推荐的一个-build-例子">七、我最推荐的一个 build 例子</h2>
+
+<p>选<b>哪吒</b>（莲华/法宝）→ 纵轴养「佛」道统（道行入室，金身不坏本命）→ 横轴走「反伤」大阵容 9 档「以伤换命」（锁血1点、伤池爆发）→ 装备吞「火尖枪」到 Lv5 无视护盾 → 充能被道统羁绊开局加速 50% → 战斗开场全卡齐放，靠熬与反伤一波带走。</p>
+
+<hr>
+
+<h2 id="s-八-设计与校验纪律">八、设计与校验纪律</h2>
+
+<ul><li>任何新机制至少服务爽点手册中一个爽点，否则删。</li><li>所有数字有算式或来源；卡片典故真实可考。</li><li>0 处「待定」「视情况」。</li><li>数值均衡复算见 <code>07-数值均衡.md</code>：18 条冲突全部裁决闭合，全场经济 370 金、单局 30 分钟、世界副事件≤20%、装备战力占比 19–27%。</li></ul>
+
+<hr>
+
+<h2 id="s-附录-文档族索引">附录：文档族索引</h2>
+
+<table>
+<tr><th>类别</th><th>文档</th></tr>
+<tr><td>定版总文档</td><td><code>养成一个怪物-定版设计文档.md</code>（本文件）</td></tr>
+<tr><td>需求基线</td><td><code>00-需求基线.md</code> / <code>00b-额外设计清单.md</code></td></tr>
+<tr><td>元素详细</td><td><code>01-世界机制.md</code> / <code>02-英雄设计.md</code> / <code>03-机缘与奇遇.md</code> / <code>04-装备卡.md</code> / <code>05-技能卡库.md</code> / <code>06-PVE副本.md</code> / <code>07-数值均衡.md</code></td></tr>
+<tr><td>参考手册</td><td><code>references/</code>（月圆之夜、大巴扎等 12 份竞品深度手册）</td></tr>
+<tr><td>历史版本</td><td>v5–v11 各目录</td></tr>
+</table>
+</div></body></html>
