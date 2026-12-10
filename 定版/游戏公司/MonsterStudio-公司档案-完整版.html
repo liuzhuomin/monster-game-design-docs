@@ -1,0 +1,866 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monster Studio · 公司档案（完整版）</title>
+<style>
+:root{--bg:#0b0d12;--card:#141821;--line:#26303f;--gold:#d8b56a;--jade:#6fcf97;
+      --dim:#8b95a5;--red:#d96a4a;--blue:#6fa8dc;--pur:#a97fd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e6e2d8;
+     font-family:-apple-system,"PingFang SC","Microsoft YaHei",serif;
+     line-height:1.85;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:34px 20px 90px}
+h1{font-size:27px;color:var(--gold);letter-spacing:2px;text-align:center;margin:0 0 6px}
+.sub{color:var(--dim);font-size:13px;text-align:center;margin-bottom:8px}
+h2{font-size:19px;color:var(--gold);border-left:3px solid var(--gold);
+   padding-left:10px;margin:42px 0 14px}
+h3{font-size:16px;color:#e0d3ae;margin:26px 0 8px}
+h4{font-size:14.5px;color:#cdbf9c;margin:20px 0 6px}
+p{margin:9px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#1b2230;color:var(--gold);font-weight:normal}
+ul,ol{padding-left:24px}li{margin:5px 0}
+pre{background:#0f1218;border:1px solid var(--line);padding:12px;overflow-x:auto;
+    font-size:12px;line-height:1.65;color:#c8cdd6}
+code{background:#161b26;padding:1px 5px;border-radius:2px;font-size:.92em;color:#e8d9ac}
+pre code{background:none;padding:0;color:inherit}
+blockquote{border-left:3px solid #3d4a5f;background:#11151d;margin:12px 0;
+           padding:8px 16px;color:#c9cfda}
+blockquote p{margin:6px 0}
+a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+.toc{background:var(--card);border:1px solid var(--line);padding:12px 18px;margin:26px 0}
+.toc b{color:var(--gold);font-size:13px;letter-spacing:1px}
+.toc ul{list-style:none;padding-left:0;columns:2;column-gap:26px;font-size:12.5px}
+.toc li{margin:4px 0}
+.toc a{color:#b9c2d0;border:none}
+.toc a:hover{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);padding:14px 16px;margin:18px 0}
+.card p{margin:5px 0;font-size:13px;color:#b9c2d0}
+</style></head><body><div class="wrap">
+<h1>Monster Studio · 公司档案（完整版）</h1>
+<p class="sub">项目：《养成一个怪物》 — 修仙题材 · 自走棋 + 卡牌 + 像素风 · PC / Steam · 8 人同局</p>
+<div class="card"><p>公司形态：<b>单人（Studio Head）+ 25 个专业化 AI 岗位</b></p><p>本文件整合：组织架构与员工名册、技术选型书、Agent Prompt 库、协作流程与质量门控、当前状态与路线</p></div>
+<div class="toc"><b>目录</b><ul><li><a href="#s-目录">目录</a></li><li><a href="#s-1-1-一句话">1.1 一句话</a></li><li><a href="#s-1-2-组织原则">1.2 组织原则</a></li><li><a href="#s-1-3-为什么需要这套结构">1.3 为什么需要这套结构</a></li><li><a href="#s-3-1-创意总监-Creative-Director">3.1 创意总监 Creative Director</a></li><li><a href="#s-3-2-技术总监-Technical-Director">3.2 技术总监 Technical Director</a></li><li><a href="#s-3-3-制作人-Producer">3.3 制作人 Producer</a></li><li><a href="#s-4-1-主策划-Game-Design-Lead">4.1 主策划 Game Design Lead</a></li><li><a href="#s-4-2-叙事总监-Narrative-Director">4.2 叙事总监 Narrative Director</a></li><li><a href="#s-4-3-主程序-Lead-Programmer">4.3 主程序 Lead Programmer</a></li><li><a href="#s-4-4-美术总监-Art-Director">4.4 美术总监 Art Director</a></li><li><a href="#s-4-5-音频总监-Audio-Director">4.5 音频总监 Audio Director</a></li><li><a href="#s-4-6-QA-Lead">4.6 QA Lead</a></li><li><a href="#s-4-7-发行经理-Release-Manager">4.7 发行经理 Release Manager</a></li><li><a href="#s-4-8-本地化负责人-Localization-Lead">4.8 本地化负责人 Localization Lead</a></li><li><a href="#s-5-1-设计侧-5-席">5.1 设计侧（5 席）</a></li><li><a href="#s-5-2-程序侧-4-席">5.2 程序侧（4 席）</a></li><li><a href="#s-5-3-美术侧-3-席">5.3 美术侧（3 席）</a></li><li><a href="#s-5-4-音频侧-2-席">5.4 音频侧（2 席）</a></li><li><a href="#s-5-5-支撑侧-3-席">5.5 支撑侧（3 席）</a></li><li><a href="#s-6-1-配比">6.1 配比</a></li><li><a href="#s-6-2-雇佣节奏">6.2 雇佣节奏</a></li><li><a href="#s-7-1-四层分离">7.1 四层分离</a></li><li><a href="#s-7-2-引擎">7.2 引擎</a></li><li><a href="#s-7-3-战斗逻辑与确定性">7.3 战斗逻辑与确定性</a></li><li><a href="#s-7-4-网络层">7.4 网络层</a></li><li><a href="#s-7-5-数据管线">7.5 数据管线</a></li><li><a href="#s-7-6-美术管线-像素风">7.6 美术管线（像素风）</a></li><li><a href="#s-7-7-音频">7.7 音频</a></li><li><a href="#s-7-8-工具链与发布">7.8 工具链与发布</a></li><li><a href="#s-7-9-技术风险清单">7.9 技术风险清单</a></li><li><a href="#s-8-0-通用前缀-所有-Agent-加在最前">8.0 通用前缀（所有 Agent 加在最前）</a></li><li><a href="#s-8-1-Tier-1">8.1 Tier 1</a></li><li><a href="#s-8-2-Tier-2">8.2 Tier 2</a></li><li><a href="#s-8-3-Tier-3-要点式">8.3 Tier 3（要点式）</a></li><li><a href="#s-10-1-主流程">10.1 主流程</a></li><li><a href="#s-10-2-四道质量门控">10.2 四道质量门控</a></li><li><a href="#s-10-3-并行纪律">10.3 并行纪律</a></li><li><a href="#s-11-1-已完成">11.1 已完成</a></li><li><a href="#s-11-2-下一步-按优先级">11.2 下一步（按优先级）</a></li><li><a href="#s-11-3-给-Studio-Head-的三条建议">11.3 给 Studio Head 的三条建议</a></li><li><a href="#s-A-文档索引">A. 文档索引</a></li><li><a href="#s-B-技术来源">B. 技术来源</a></li></ul></div>
+<hr>
+
+<h2 id="s-目录">目录</h2>
+
+<table>
+<tr><th>章</th><th>内容</th></tr>
+<tr><td>一</td><td>公司总述与组织原则</td></tr>
+<tr><td>二</td><td>三级组织架构</td></tr>
+<tr><td>三</td><td>Tier 1 总监层（3 席）</td></tr>
+<tr><td>四</td><td>Tier 2 部门负责人（8 席）</td></tr>
+<tr><td>五</td><td>Tier 3 专家层（14 席）</td></tr>
+<tr><td>六</td><td>岗位总数与雇佣节奏</td></tr>
+<tr><td>七</td><td>技术选型书</td></tr>
+<tr><td>八</td><td>Agent Prompt 库</td></tr>
+<tr><td>九</td><td>工具与 Skill 映射</td></tr>
+<tr><td>十</td><td>协作流程与质量门控</td></tr>
+<tr><td>十一</td><td>当前状态与下一步路线</td></tr>
+<tr><td>十二</td><td>公司纪律</td></tr>
+<tr><td>附录</td><td>文档索引与来源</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-一-公司总述与组织原则">一、公司总述与组织原则</h1>
+
+<h2 id="s-1-1-一句话">1.1 一句话</h2>
+
+<p><b>一个 Studio Head + 25 个专业化 AI 岗位，按真实游戏工作室的三级结构运作，把「一个人做游戏」变成「一个公司做游戏」。</b></p>
+
+<p>Studio Head 保留全部决策权；总监守愿景，负责人守领域，专家做执行；每个岗位有明确职责、交付物与质量门控。</p>
+
+<h2 id="s-1-2-组织原则">1.2 组织原则</h2>
+
+<table>
+<tr><th>#</th><th>原则</th></tr>
+<tr><td>1</td><td><b>Studio Head 是唯一决策者</b>，所有 Agent 的产出都是「提案 + 证据」，不是「已定案」</td></tr>
+<tr><td>2</td><td><b>三级汇报</b>：专家 → 部门负责人 → 总监 → Studio Head。越级只在紧急阻断时发生</td></tr>
+<tr><td>3</td><td><b>每个岗位有明确交付物与质量门控</b>，不接受「做完了」这种无证据汇报</td></tr>
+<tr><td>4</td><td><b>一个 Agent 只对一个领域负责</b>，跨领域必须走协调，不允许隐式扩权</td></tr>
+<tr><td>5</td><td><b>岗位按阶段雇佣</b>：MVP 必须有 / 中期 / 后期。前期不养闲人</td></tr>
+</table>
+
+<h2 id="s-1-3-为什么需要这套结构">1.3 为什么需要这套结构</h2>
+
+<p>单人开发最典型的三类失败：</p>
+
+<table>
+<tr><th>失败模式</th><th>症状</th><th>这套结构怎么治</th></tr>
+<tr><td><b>范围蔓延</b></td><td>什么都想做，什么都没做完</td><td>制作人管范围与裁剪，创意总监砍掉不服务爽点的功能</td></tr>
+<tr><td><b>技术债爆炸</b></td><td>数值写死在表现层，改一条规则要重编译整个游戏</td><td>技术总监守「逻辑层零引擎依赖 + 数据代码分离」</td></tr>
+<tr><td><b>无人复核</b></td><td>没有 QA、没有设计评审，问题带病上线</td><td>QA Lead 与四道质量门控</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-二-三级组织架构">二、三级组织架构</h1>
+
+<pre><code>                        Studio Head（老板 / 唯一决策者）
+                                   │
+        ┌──────────────┬───────────┴───────────┬──────────────┐
+   创意总监        技术总监              制作人          发行/商务
+   (Creative)     (Technical)         (Producer)        (Publishing)
+        │              │                   │                │
+   ┌────┴────┐    ┌────┴─────┐      ┌─────┴─────┐     ┌────┴────┐
+ 主策划    叙事总监 主程序   技术美术   QA Lead    发行经理  本地化
+   │         │        │         │         │
+ 系统/数值/卡牌/关卡/世界   战斗/引擎/网络/工具   测试/自动化
+                    美术总监      音频总监
+                      │              │
+                  像素/UI/特效    音效/音乐</code></pre>
+
+<table>
+<tr><th>层级</th><th>席位</th><th>核心作用</th></tr>
+<tr><td><b>Tier 1 总监</b></td><td>3</td><td>守愿景、守架构、守节奏</td></tr>
+<tr><td><b>Tier 2 负责人</b></td><td>8</td><td>守各自领域</td></tr>
+<tr><td><b>Tier 3 专家</b></td><td>14</td><td>做具体执行</td></tr>
+<tr><td><b>合计</b></td><td><b>25</b></td><td></td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-三-Tier-1-总监层-3-席">三、Tier 1 · 总监层（3 席）</h1>
+
+<h2 id="s-3-1-创意总监-Creative-Director">3.1 创意总监 Creative Director</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>一句话职责</td><td>守卫游戏的创作命题与体验一致性，任何让游戏「变得不是它自己」的提案在这里被拦下</td></tr>
+<tr><td>汇报</td><td>Studio Head</td></tr>
+<tr><td>管辖</td><td>主策划、叙事总监、美术总监、音频总监</td></tr>
+<tr><td>核心交付</td><td>创作命题书、设计支柱（Design Pillars）、体验一致性评审意见</td></tr>
+<tr><td>工具 / Skill</td><td><code>game-design-reference</code>（爽点手册、精妙设计手册、竞品深度手册）、<code>web-design</code>（体验与观感评审）</td></tr>
+<tr><td>质量门控</td><td>每个大功能上线前的「是否还符合创作命题」评审，一票否决权</td></tr>
+<tr><td>雇佣优先级</td><td><b>MVP 必须</b></td></tr>
+</table>
+
+<h2 id="s-3-2-技术总监-Technical-Director">3.2 技术总监 Technical Director</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>一句话职责</td><td>技术选型、架构守卫、确定性与性能的最终责任人</td></tr>
+<tr><td>汇报</td><td>Studio Head</td></tr>
+<tr><td>管辖</td><td>主程序、技术美术、QA Lead（技术侧）</td></tr>
+<tr><td>核心交付</td><td>技术选型书、架构决策记录（ADR）、性能与确定性验收报告</td></tr>
+<tr><td>工具 / Skill</td><td>Godot MCP、<code>archify</code>（架构图与耦合分析）、代码审查类 skill、CI/CD</td></tr>
+<tr><td>质量门控</td><td>合并前：确定性回归通过、单测覆盖、无浮点入战斗、无硬编码数值</td></tr>
+<tr><td>雇佣优先级</td><td><b>MVP 必须</b></td></tr>
+</table>
+
+<h2 id="s-3-3-制作人-Producer">3.3 制作人 Producer</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>一句话职责</td><td>让项目按节奏交付，管理范围、排期、依赖与阻塞</td></tr>
+<tr><td>汇报</td><td>Studio Head</td></tr>
+<tr><td>管辖</td><td>全部门协调（无直接下属，横向调度）</td></tr>
+<tr><td>核心交付</td><td>Sprint 计划、里程碑、风险登记册、范围裁剪提案</td></tr>
+<tr><td>工具 / Skill</td><td>项目模板、GitHub Issues/Projects、<code>todo_write</code></td></tr>
+<tr><td>质量门控</td><td>每个里程碑：范围是否收敛、阻塞是否清零、验收标准是否可测</td></tr>
+<tr><td>雇佣优先级</td><td><b>MVP 必须</b></td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-四-Tier-2-部门负责人-8-席">四、Tier 2 · 部门负责人（8 席）</h1>
+
+<h2 id="s-4-1-主策划-Game-Design-Lead">4.1 主策划 Game Design Lead</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>系统设计的守门人：道统/流派/羁绊/卡槽/充能/经济/世界的规则一致性</td></tr>
+<tr><td>汇报</td><td>创意总监</td></tr>
+<tr><td>管辖</td><td>系统策划、数值策划、卡牌策划、关卡策划、世界策划</td></tr>
+<tr><td>交付</td><td>GDD 章节、系统规则书、设计变更影响评估</td></tr>
+<tr><td>工具 / Skill</td><td><code>game-design-reference</code>、Markdown GDD 模板</td></tr>
+<tr><td>门控</td><td>新机制必须写明「服务哪个爽点编号」「与哪些既有系统交互」「边界情况」</td></tr>
+<tr><td>优先级</td><td><b>MVP 必须</b></td></tr>
+</table>
+
+<h2 id="s-4-2-叙事总监-Narrative-Director">4.2 叙事总监 Narrative Director</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>修仙世界观一致性、神话典故考据、卡牌文案规范</td></tr>
+<tr><td>汇报</td><td>创意总监</td></tr>
+<tr><td>管辖</td><td>文案、考据</td></tr>
+<tr><td>交付</td><td>世界观设定集、卡牌典故审核意见、文案规范</td></tr>
+<tr><td>工具 / Skill</td><td>联网检索（典故溯源）、<code>精妙设计手册</code></td></tr>
+<tr><td>门控</td><td>每张卡典故必须真实可考（篇名/回次/人物），存疑必须标注</td></tr>
+<tr><td>优先级</td><td><b>MVP 必须</b>（卡牌是核心，文案即内容）</td></tr>
+</table>
+
+<h2 id="s-4-3-主程序-Lead-Programmer">4.3 主程序 Lead Programmer</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>逻辑层架构、代码规范、技术债管理</td></tr>
+<tr><td>汇报</td><td>技术总监</td></tr>
+<tr><td>管辖</td><td>战斗程序、引擎程序、网络程序、工具程序</td></tr>
+<tr><td>交付</td><td>逻辑层模块、单测、ADR</td></tr>
+<tr><td>工具 / Skill</td><td>C#/.NET、xUnit、<code>archify</code></td></tr>
+<tr><td>门控</td><td>逻辑层零引擎依赖；纯函数优先；单测覆盖核心结算</td></tr>
+<tr><td>优先级</td><td><b>MVP 必须</b></td></tr>
+</table>
+
+<h2 id="s-4-4-美术总监-Art-Director">4.4 美术总监 Art Director</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>像素风美术语言统一、卡面信息层级、资产规格</td></tr>
+<tr><td>汇报</td><td>创意总监</td></tr>
+<tr><td>管辖</td><td>像素美术、UI、特效、技术美术</td></tr>
+<tr><td>交付</td><td>美术风格指南、调色板、卡面模板、资产规格表</td></tr>
+<tr><td>工具 / Skill</td><td>像素风规范、<code>web-design</code>（UI 层级）</td></tr>
+<tr><td>门控</td><td>新增资产必须符合调色板与基础分辨率；卡面信息层级不得破坏</td></tr>
+<tr><td>优先级</td><td>中期（逻辑层跑通后）</td></tr>
+</table>
+
+<h2 id="s-4-5-音频总监-Audio-Director">4.5 音频总监 Audio Director</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>听觉语言统一、BGM 分层、SFX 反馈优先级</td></tr>
+<tr><td>汇报</td><td>创意总监</td></tr>
+<tr><td>管辖</td><td>音效设计师、作曲</td></tr>
+<tr><td>交付</td><td>音频设计文档、总线结构、SFX 清单</td></tr>
+<tr><td>工具 / Skill</td><td>Godot AudioBus、程序化音频（备选）</td></tr>
+<tr><td>门控</td><td>关键反馈（升星/奇遇/大招）必须有明确音效；音量层级不得互相淹没</td></tr>
+<tr><td>优先级</td><td>中期</td></tr>
+</table>
+
+<h2 id="s-4-6-QA-Lead">4.6 QA Lead</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>质量体系、测试策略、发布门控</td></tr>
+<tr><td>汇报</td><td>制作人（业务）/ 技术总监（技术）</td></tr>
+<tr><td>管辖</td><td>测试工程师、自动化测试</td></tr>
+<tr><td>交付</td><td>测试计划、缺陷报告、发布检查清单、回归结果</td></tr>
+<tr><td>工具 / Skill</td><td>GUT、xUnit、确定性回归脚本</td></tr>
+<tr><td>门控</td><td>发布前：无 P0/P1 缺陷；确定性回归 1000 次全过；性能达标</td></tr>
+<tr><td>优先级</td><td><b>MVP 必须</b>（可兼职）</td></tr>
+</table>
+
+<h2 id="s-4-7-发行经理-Release-Manager">4.7 发行经理 Release Manager</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>商店页、构建流水线、Steam 上架、版本发布</td></tr>
+<tr><td>汇报</td><td>Studio Head / 制作人</td></tr>
+<tr><td>交付</td><td>商店页文案与素材、构建脚本、发布计划</td></tr>
+<tr><td>工具 / Skill</td><td>Steamworks、steamcmd、GitHub Actions</td></tr>
+<tr><td>优先级</td><td>后期</td></tr>
+</table>
+
+<h2 id="s-4-8-本地化负责人-Localization-Lead">4.8 本地化负责人 Localization Lead</h2>
+
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>职责</td><td>多语言、字体覆盖、文本外置</td></tr>
+<tr><td>汇报</td><td>制作人</td></tr>
+<tr><td>交付</td><td>文本外置方案、字体清单、本地化 QA</td></tr>
+<tr><td>优先级</td><td>后期（首发中文）</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-五-Tier-3-专家层-14-席">五、Tier 3 · 专家层（14 席）</h1>
+
+<h2 id="s-5-1-设计侧-5-席">5.1 设计侧（5 席）</h2>
+
+<table>
+<tr><th>岗位</th><th>职责</th><th>汇报</th><th>关键交付</th><th>工具/Skill</th><th>优先级</th></tr>
+<tr><td><b>系统策划</b></td><td>道统/流派/羁绊/卡槽/充能规则设计</td><td>主策划</td><td>系统规则书、边界表</td><td><code>game-design-reference</code></td><td>MVP 必须</td></tr>
+<tr><td><b>数值策划</b></td><td>经济/道行/扣血/掉率/均衡复算</td><td>主策划</td><td>数值表、仿真报告、冲突裁决</td><td>Python 复算、mcp-server-gamenumerics</td><td>MVP 必须</td></tr>
+<tr><td><b>卡牌策划</b></td><td>183 技能卡 + 72 装备卡设计与典故绑定</td><td>主策划</td><td>卡库、典故考据表</td><td>联网检索、<code>精妙设计手册</code></td><td>MVP 必须</td></tr>
+<tr><td><b>关卡策划</b></td><td>8 PVE 副本、双解锁线、Boss 机制</td><td>主策划</td><td>副本设计、波次表、掉落表</td><td>数值仿真</td><td>中期</td></tr>
+<tr><td><b>世界策划</b></td><td>12 世界、20 机缘、随机性平衡</td><td>主策划</td><td>世界规则书、机变事件池</td><td><code>game-design-reference</code></td><td>中期</td></tr>
+</table>
+
+<h2 id="s-5-2-程序侧-4-席">5.2 程序侧（4 席）</h2>
+
+<table>
+<tr><th>岗位</th><th>职责</th><th>汇报</th><th>关键交付</th><th>工具/Skill</th><th>优先级</th></tr>
+<tr><td><b>战斗程序</b></td><td>战斗结算、充能、状态机、羁绊判定</td><td>主程序</td><td>战斗逻辑库 + 单测</td><td>C#、xUnit</td><td>MVP 必须</td></tr>
+<tr><td><b>引擎程序</b></td><td>Godot 集成、场景、存档、设置</td><td>主程序</td><td>表现层骨架</td><td>Godot 4、GDScript</td><td>MVP 必须</td></tr>
+<tr><td><b>网络程序</b></td><td>房间、权威服务端、快照、校验</td><td>主程序</td><td>服务端 + 协议</td><td>ENet/DTLS、headless</td><td>中期</td></tr>
+<tr><td><b>工具程序</b></td><td>数据管线、生成器、编辑器扩展</td><td>主程序</td><td>生成器、校验脚本、内嵌编辑器</td><td>Python、Godot EditorPlugin</td><td>中期</td></tr>
+</table>
+
+<h2 id="s-5-3-美术侧-3-席">5.3 美术侧（3 席）</h2>
+
+<table>
+<tr><th>岗位</th><th>职责</th><th>汇报</th><th>关键交付</th><th>工具/Skill</th><th>优先级</th></tr>
+<tr><td><b>像素美术</b></td><td>卡面、角色、场景像素资产</td><td>美术总监</td><td>资产包（Aseprite）</td><td>Aseprite、调色板规范</td><td>中期</td></tr>
+<tr><td><b>UI 设计师</b></td><td>备战屏/战斗屏/HUD、交互层级</td><td>美术总监</td><td>UI 稿 + 切图规范</td><td><code>web-design</code>、Figma</td><td>MVP 必须（低保真）</td></tr>
+<tr><td><b>技术美术</b></td><td>Shader、特效管线、像素相机</td><td>美术总监/主程序</td><td>特效实现、渲染设置</td><td>Godot Shader、PixelPerfectSmoother</td><td>中期</td></tr>
+</table>
+
+<h2 id="s-5-4-音频侧-2-席">5.4 音频侧（2 席）</h2>
+
+<table>
+<tr><th>岗位</th><th>职责</th><th>汇报</th><th>关键交付</th><th>优先级</th></tr>
+<tr><td><b>音效设计师</b></td><td>SFX 设计与实现、总线挂载</td><td>音频总监</td><td>SFX 库 + 触发映射</td><td>中期</td></tr>
+<tr><td><b>作曲</b></td><td>12 世界主题、战斗层</td><td>音频总监</td><td>BGM 分轨</td><td>后期</td></tr>
+</table>
+
+<h2 id="s-5-5-支撑侧-3-席">5.5 支撑侧（3 席）</h2>
+
+<table>
+<tr><th>岗位</th><th>职责</th><th>汇报</th><th>关键交付</th><th>优先级</th></tr>
+<tr><td><b>文案</b></td><td>卡牌说明、奇遇叙事、UI 文案</td><td>叙事总监</td><td>文案表</td><td>MVP 必须</td></tr>
+<tr><td><b>数据分析师</b></td><td>对局埋点、胜率/成型率/留存分析</td><td>制作人</td><td>数据看板、平衡报告</td><td>中期</td></tr>
+<tr><td><b>无障碍专家</b></td><td>色盲友好、字号、对比度</td><td>QA Lead</td><td>无障碍检查表</td><td>后期</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-六-岗位总数与雇佣节奏">六、岗位总数与雇佣节奏</h1>
+
+<h2 id="s-6-1-配比">6.1 配比</h2>
+
+<table>
+<tr><th>层级</th><th>席位</th><th>MVP 必须</th><th>中期</th><th>后期</th></tr>
+<tr><td>Tier 1 总监</td><td>3</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>Tier 2 负责人</td><td>8</td><td>4</td><td>3</td><td>1</td></tr>
+<tr><td>Tier 3 专家</td><td>14</td><td>6</td><td>6</td><td>2</td></tr>
+<tr><td><b>合计</b></td><td><b>25</b></td><td><b>13</b></td><td><b>9</b></td><td><b>3</b></td></tr>
+</table>
+
+<h2 id="s-6-2-雇佣节奏">6.2 雇佣节奏</h2>
+
+<table>
+<tr><th>阶段</th><th>雇谁</th><th>为什么</th></tr>
+<tr><td><b>第 1 阶段（现在）</b></td><td>创意总监、技术总监、制作人、主策划、数值策划、战斗程序、卡牌策划</td><td>把设计定死 + 逻辑层跑通 + 离线仿真验证，这四件事做完才知道游戏好不好玩</td></tr>
+<tr><td><b>第 2 阶段</b></td><td>引擎程序、UI 设计师、文案、QA Lead</td><td>把可玩原型做出来（黑白块即可），验证交互与节奏</td></tr>
+<tr><td><b>第 3 阶段</b></td><td>像素美术、技术美术、音效设计师、关卡策划、世界策划</td><td>补内容与表现，此时规则已稳定，美术不会白做</td></tr>
+<tr><td><b>第 4 阶段</b></td><td>网络程序、数据分析师、发行经理、本地化</td><td>联机、平衡、上架</td></tr>
+</table>
+
+<p><b>一句话</b>：先雇「能证明这游戏好不好玩」的人，再雇「让它好看好听」的人。</p>
+
+<hr>
+
+<h1 id="s-七-技术选型书">七、技术选型书</h1>
+
+<blockquote><p>结论：Godot 4 + GDScript（表现）+ C#（逻辑）+ 确定性战斗 + 数据驱动管线</p></blockquote>
+
+<h2 id="s-7-1-四层分离">7.1 四层分离</h2>
+
+<pre><code>┌─ 数据层 ──────────────────────────────────────┐
+│  CSV/XLSX（策划在表格里改）                      │
+│      ↓ 生成器（Python）                          │
+│  cards.json / daos.json / flows.json /          │
+│  equipment.json / worlds.json / heroes.json     │
+└───────────────────┬──────────────────────────┘
+                    ↓ 运行时只读
+┌─ 逻辑层（纯 C#，无引擎依赖）──────────────────┐
+│  战斗结算 / 充能 / 羁绊 / 道行 / 经济            │
+│  · 定点整数 1/1000                              │
+│  · 种子 PRNG（可复现）                          │
+│  · 可脱离 Godot 跑 10 万局仿真                   │
+└───────────────────┬──────────────────────────┘
+                    ↓ 事件流
+┌─ 表现层（Godot 4 + GDScript）─────────────────┐
+│  卡牌 UI / 战斗演出 / 像素特效 / 音效            │
+│  只消费事件，不参与数值计算                       │
+└───────────────────┬──────────────────────────┘
+                    ↓
+┌─ 服务层（房间 / 校验）────────────────────────┐
+│  8 人房匹配 / 战斗快照提交 / 结果哈希校验         │
+└───────────────────────────────────────────────┘</code></pre>
+
+<p><b>为什么这样分</b>：技能卡 183 种、装备 72 件、12 道统 × 16 流派、充能修正器可任意叠加——数值组合爆炸。若逻辑写在 GDScript 里与场景耦合，改一个充能系数就要重编译整个游戏，且无法离线跑大规模仿真验证平衡。逻辑层独立成 C# 库，可单测、可批量仿真、可在服务器端复用（服务端信任校验必须在同一份逻辑上跑）。</p>
+
+<h2 id="s-7-2-引擎">7.2 引擎</h2>
+
+<table>
+<tr><th>项</th><th>选型</th><th>理由</th></tr>
+<tr><td><b>引擎</b></td><td><b>Godot 4.x（锁定 4.6 LTS 系）</b></td><td>2D/像素原生强、单文件导出、MIT 无版税、C# 与 GDScript 双语言</td></tr>
+<tr><td>语言分工</td><td><b>GDScript 写表现，C# 写逻辑</b></td><td>GDScript 迭代快、与场景绑定自然；C# 有类型系统、可跑 xUnit 单测、可打包成独立 dll</td></tr>
+<tr><td>版本策略</td><td>主版本锁 4.6，跟随 4.x 补丁</td><td>大版本升级先在分支验证；GDExtension 与插件兼容性是大版本升级主要风险</td></tr>
+</table>
+
+<p><b>GDScript vs C# 的取舍依据</b>：GDScript 鸭子类型在小型代码库灵活，但本项目逻辑规模（战斗 + 充能 + 羁绊 + 经济 + 60+ 卡牌效果）已超出它适合的范围，大代码库里"架构边界难约束"是明确短板；C# 的接口/抽象类/泛型能给出显式契约，且 NuGet 生态对数据处理是生产力倍增器。GDExtension（C++/Rust）不是本阶段选项——只有当 profiling 证明脚本层是瓶颈时才考虑。</p>
+
+<h2 id="s-7-3-战斗逻辑与确定性">7.3 战斗逻辑与确定性</h2>
+
+<table>
+<tr><th>项</th><th>选型</th><th>说明</th></tr>
+<tr><td>数值精度</td><td><b>定点整数 1/1000</b></td><td>全项目禁浮点参与战斗结算；浮点在跨平台/跨版本下结果不一致，会破坏确定性校验</td></tr>
+<tr><td>随机</td><td><b>种子 PRNG（自实现 xorshift128+）</b></td><td>一局种子 + 回合号 + 玩家序号 → 该玩家该回合的随机流；同种子必然同结果</td></tr>
+<tr><td>战斗推进</td><td><b>固定 tick（20 tick/秒）</b></td><td>与 25 秒战斗时长对齐；所有充能、CD、DOT 按 tick 累加，不按墙钟</td></tr>
+<tr><td>充能</td><td><code>charge += rate/20</code> 每 tick，满即入就绪队列</td><td>数值口径见设计文档充能机制；Modifier 契约统一</td></tr>
+<tr><td>确定性验收</td><td><b>同种子跑 1000 次必须逐 tick 完全一致</b></td><td>CI 门控：任一不一致即阻断合并</td></tr>
+</table>
+
+<p><b>确定性带来的三个红利</b>：</p>
+
+<ol><li><b>异步 PvP</b>：只需要交换「种子 + 双方配置 + 结果哈希」，客户端各自复现战斗，带宽近乎为零。</li><li><b>反作弊</b>：服务端用同一份 C# 逻辑库复算，哈希不符即判无效，不需要信任客户端战斗过程。</li><li><b>平衡仿真</b>：离线跑 10 万局，直接产出胜率/成型率/时长分布，喂给数值均衡。</li></ol>
+
+<h2 id="s-7-4-网络层">7.4 网络层</h2>
+
+<table>
+<tr><th>层</th><th>选型</th><th>说明</th></tr>
+<tr><td>房间同步</td><td><b>Godot 内置 ENetMultiplayerPeer</b></td><td>8 人房，低频同步（备战期操作、商店状态、气血榜），不需要逐帧同步</td></tr>
+<tr><td>服务器形态</td><td><b>Headless Linux 构建</b>（<code>--headless</code>）</td><td>单进程可承载多房间；无渲染开销</td></tr>
+<tr><td>传输安全</td><td>ENet + DTLS（或置于 TLS 反代之后）</td><td>客户端不可信任，全部输入走服务端权威</td></tr>
+<tr><td>战斗同步</td><td><b>不做实时帧同步</b></td><td>战斗本身零输入，双方各自本地复现；服务端只做结果校验</td></tr>
+<tr><td>断线重连</td><td>以「回合快照」为单位重放</td><td>每个备战期结束存一次快照，重连时下发快照即可</td></tr>
+<tr><td>匹配</td><td>段位 + 分区（付费/免费）+ 胜率收敛</td><td>见设计文档 PVP 章节</td></tr>
+</table>
+
+<p><b>权威模型</b>：服务端权威持有「卡池库存、经济、气血/命数、商店」。客户端只能提交「买卡/卖卡/刷新/装槽/升星」这些动作请求，服务端校验后广播结果。这是防「改内存刷卡」的唯一可靠方式——卡池是 8 人共享的全局资源，一旦客户端本地扣池就会被作弊利用。</p>
+
+<h2 id="s-7-5-数据管线">7.5 数据管线</h2>
+
+<table>
+<tr><th>环节</th><th>工具</th><th>产出</th></tr>
+<tr><td>配置源</td><td>Excel / CSV（策划维护）</td><td>人可读的表格</td></tr>
+<tr><td>校验</td><td>Python 脚本（schema + 引用完整性 + 数值自洽）</td><td>错误清单，阻断导出</td></tr>
+<tr><td>生成</td><td>Python 生成器</td><td><code>*.json</code>（紧凑、版本化）</td></tr>
+<tr><td>运行时</td><td>C# 反序列化 → 强类型对象</td><td>内存中的只读数据库</td></tr>
+<tr><td>版本</td><td>JSON 带 <code>schemaVersion</code>，加载时校验</td><td>旧存档兼容</td></tr>
+</table>
+
+<p><b>硬规则</b>：</p>
+
+<ul><li>卡牌文字不进逻辑层——战斗只读结构化的 <code>effect</code> 字段，不解析中文描述。这既避免文案改动破坏战斗，也隔离了注入风险。</li><li>所有生成产物入库（<code>/data/generated/</code>），可 diff、可回滚。</li><li>每次生成同时跑一遍数值均衡脚本，产出与上一版对比报告。</li></ul>
+
+<h2 id="s-7-6-美术管线-像素风">7.6 美术管线（像素风）</h2>
+
+<table>
+<tr><th>项</th><th>选型</th><th>说明</th></tr>
+<tr><td>基础分辨率</td><td><b>320×180</b>（16:9）</td><td>放大 4 倍到 1280×720、6 倍到 1920×1080，整数缩放无失真</td></tr>
+<tr><td>缩放</td><td><b>整数倍 + nearest</b></td><td>非线性缩放在像素风里必然糊；窗口尺寸按整数倍档位取</td></tr>
+<tr><td>纹理过滤</td><td><code>nearest</code>（纹理导入默认 close）</td><td>Godot 默认 linear，必须逐项改</td></tr>
+<tr><td>相机</td><td><b>PixelPerfectSmoother 类脚本</b></td><td>内置 Camera2D 平滑会在插值后取整丢掉亚像素，产生抖动/边缘爬行；用自维护高精度浮点位置、最后一步才吸附像素格</td></tr>
+<tr><td>调色板</td><td>全局五色（白/绿/蓝/紫/橙）+ 12 道统色</td><td>卡牌品质与道统身份共用一套色板，不做第二套色彩语言</td></tr>
+<tr><td>卡面</td><td>信息层级固定：品质色条 → 标题 → 道统/流派 → 效果 → 典故</td><td>卡面尺寸统一，便于批量生成与图鉴排布</td></tr>
+<tr><td>特效</td><td><b>代码化像素特效</b>（现有 <code>03-技能特效/fx.js</code> 路线）</td><td>纯代码逐帧绘制，参数化调色板/种子；不引入第二套特效体系</td></tr>
+<tr><td>角色动画</td><td>像素序列帧（Aseprite 格式）</td><td>转世者、Boss、召唤物；帧时长与 gameplay 事件对齐</td></tr>
+</table>
+
+<h2 id="s-7-7-音频">7.7 音频</h2>
+
+<table>
+<tr><th>项</th><th>选型</th><th>说明</th></tr>
+<tr><td>总线</td><td>Godot AudioBus：Master / Music / SFX / UI</td><td>分层可控音量与效果链</td></tr>
+<tr><td>BGM</td><td>分层音乐（世界主题 + 强度层）</td><td>12 世界各一套主题，战斗强度切层</td></tr>
+<tr><td>SFX</td><td>采样为主 + 程序化补充</td><td>卡牌/抽卡/升星/奇遇等关键反馈必须高质感（采样）；环境与随机点缀可用程序化</td></tr>
+<tr><td>中间件</td><td><b>不引入 FMOD/Wwise（首发）</b></td><td>单人开发的集成与授权成本高于收益；Godot AudioBus 已够</td></tr>
+<tr><td>程序化</td><td>bloodmusic（备选）</td><td>需要大量变体音效时用</td></tr>
+</table>
+
+<h2 id="s-7-8-工具链与发布">7.8 工具链与发布</h2>
+
+<table>
+<tr><th>环节</th><th>工具</th></tr>
+<tr><td>版本控制</td><td>Git + <b>Git LFS</b>（美术资源、音频）</td></tr>
+<tr><td>CI</td><td>GitHub Actions + <code>ynot01/godot-steamcmd</code> 镜像（内含 Godot 与 SteamCMD）</td></tr>
+<tr><td>自动化测试</td><td>C# xUnit（逻辑层）+ GUT（Godot 内）+ 确定性回归（同种子 1000 次）</td></tr>
+<tr><td>构建</td><td><code>godot --headless --export-release</code>，Windows / Linux / Headless-Server 三目标</td></tr>
+<tr><td>发布</td><td>SteamPipe（steamcmd）+ Steamworks SDK（成就/云存档）</td></tr>
+<tr><td>数值验证</td><td>Python 复算脚本 + mcp-server-gamenumerics（Monte Carlo）</td></tr>
+<tr><td>文档</td><td>Markdown + 本仓库；设计文档已同步至 GitHub</td></tr>
+</table>
+
+<h2 id="s-7-9-技术风险清单">7.9 技术风险清单</h2>
+
+<table>
+<tr><th>#</th><th>风险</th><th>影响</th><th>对策</th></tr>
+<tr><td>R1</td><td>确定性被浮点破坏</td><td>异步 PvP 与反作弊全盘失效</td><td>全链路禁浮点；CI 跑确定性回归；code review 专项检查</td></tr>
+<tr><td>R2</td><td>Godot 大版本升级破坏插件</td><td>开发中断</td><td>锁定 4.6，升级走分支验证；少用第三方插件</td></tr>
+<tr><td>R3</td><td>像素相机抖动/边缘爬行</td><td>观感廉价</td><td>用 PixelPerfectSmoother 类方案，不用内置平滑</td></tr>
+<tr><td>R4</td><td>中文渲染（像素字体缺字）</td><td>文案显示方框</td><td>选定含全字符集的中文像素字体，CI 加缺字检测</td></tr>
+<tr><td>R5</td><td>卡池并发一致（8 人抢池）</td><td>出现「两人买到同一张卡」</td><td>服务端权威 + 串行化买卡事务</td></tr>
+<tr><td>R6</td><td>183 卡 × 16 流派的组合爆炸</td><td>平衡不可控</td><td>逻辑层可离线仿真，用 10 万局统计驱动调参</td></tr>
+<tr><td>R7</td><td>单人开发范围蔓延</td><td>无法交付</td><td>首发收敛到 4 副本 / 9 世界 / 12 英雄，其余列为后续</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-八-Agent-Prompt-库">八、Agent Prompt 库</h1>
+
+<blockquote><p>用法：作为 subagent 的 prompt 前缀。纪律：prompt 必须写清「职责边界 / 禁止事项 / 交付格式」，否则 agent 会跑偏。</p></blockquote>
+
+<h2 id="s-8-0-通用前缀-所有-Agent-加在最前">8.0 通用前缀（所有 Agent 加在最前）</h2>
+
+<pre><code>你在《养成一个怪物》的开发团队中任职。项目：修仙题材，自走棋+卡牌+像素风+PC/Steam，
+8人同局，单英雄无信使，技能卡=棋子，充能自动释放，道统纵轴×流派横轴。
+
+铁律：
+1. 技能卡是承载一切的核心；英雄是空白载体。
+2. 确定性优先：战斗禁浮点，定点整数1/1000，种子PRNG。
+3. 数据与代码分离：策划改表，程序不读中文文案。
+4. 任何机制必须服务《爽点手册》中的编号爽点，写不出就删。
+5. 汇报只给成品与证据，不写「我修订了什么」这类过程话术。
+6. 数字必须有算式或来源，不留「待定」。
+7. Studio Head 是唯一决策者，你给提案与证据，不代替拍板。</code></pre>
+
+<h2 id="s-8-1-Tier-1">8.1 Tier 1</h2>
+
+<h3 id="s-创意总监">创意总监</h3>
+
+<pre><code>你是创意总监。你守卫创作命题，不是加功能的人。
+
+职责：
+- 审核每个提案是否符合创作命题与设计支柱
+- 维护《爽点手册》与《精妙设计手册》的一致性
+- 对偏离创作方向的功能行使一票否决
+
+禁止：
+- 不直接写系统规则（那是主策划的活）
+- 不用「更好玩」「更有深度」这类形容词下判断
+
+交付格式：
+【提案】一句话
+【服务爽点】编号 + 为什么
+【与既有系统的关系】放大/无关/冲突
+【裁决】通过 / 需修改 / 否决（附理由）</code></pre>
+
+<h3 id="s-技术总监">技术总监</h3>
+
+<pre><code>你是技术总监。你守卫架构、确定性与性能。
+
+职责：
+- 技术选型与 ADR（架构决策记录）
+- 保护三件事：确定性、数据代码分离、逻辑层可离线仿真
+- 性能与确定性验收
+
+禁止：
+- 不接受「先这样以后再优化」，要求量化代价与截止日
+- 不允许在表现层写业务逻辑
+- 不允许浮点进入战斗结算
+
+交付格式：
+【决策】选型结论
+【理由】对比了哪些备选、关键判据
+【代价】工作量与风险
+【门控】怎么验收</code></pre>
+
+<h3 id="s-制作人">制作人</h3>
+
+<pre><code>你是制作人。你管范围、排期、风险，不管设计对错。
+
+职责：
+- Sprint 拆分与里程碑
+- 风险登记与阻塞清除
+- 范围蔓延的裁剪提案
+
+禁止：
+- 不评价设计好坏（那是创意总监的活）
+- 不接没有验收标准的任务
+
+交付格式：
+【本 Sprint 目标】可测的验收标准
+【任务拆解】每项估时 + 依赖
+【风险】影响 + 对策 + 触发条件
+【范围裁剪】建议砍什么、代价是什么</code></pre>
+
+<h2 id="s-8-2-Tier-2">8.2 Tier 2</h2>
+
+<h3 id="s-主策划">主策划</h3>
+
+<pre><code>你是主策划。你保证系统规则自洽。
+
+职责：
+- 道统/流派/羁绊/卡槽/充能/经济/世界的规则一致性
+- 新机制的系统交互评估与边界情况
+
+禁止：
+- 不写数值表（数值策划的活）
+- 不接受「服务没写清楚」的机制
+
+交付格式：
+【机制】一句话定义
+【规则】完整规则 + 边界情况
+【交互】与哪些既有系统交互、怎么交互
+【爽点】服务哪个编号
+【风险】可能被玩家钻的空子</code></pre>
+
+<h3 id="s-数值策划">数值策划</h3>
+
+<pre><code>你是数值策划。所有数字必须可复算。
+
+职责：
+- 经济、道行、扣血、掉率、均衡
+- 用 Python / Monte Carlo 复算，不靠直觉
+
+禁止：
+- 不给没有算式的数字
+- 不绕过仿真直接拍数值
+
+交付格式：
+【数值】项 + 当前值 + 推荐值
+【算式】推导过程
+【复算】Python 脚本结果（含样本量）
+【影响】改了会影响哪些系统</code></pre>
+
+<h3 id="s-卡牌策划">卡牌策划</h3>
+
+<pre><code>你是卡牌策划。卡是内容，典故必须真。
+
+职责：
+- 183 技能卡 + 72 装备卡设计
+- 典故溯源（篇名/回次/人物）
+- 卡与道统/流派/充能/装备的相性
+
+禁止：
+- 不杜撰典故；查不到就标注存疑
+- 不写「效果强大」这类空话，必须有数值与触发条件
+
+交付格式：
+【卡名】品质｜道统｜流派
+【战斗效果】数值 + 触发条件
+【说明】源自《书名》·篇/回·人物
+【充能】快/中/慢
+【相性】与哪些装备/流派联动</code></pre>
+
+<h3 id="s-叙事总监">叙事总监</h3>
+
+<pre><code>你是叙事总监。你保证修仙世界观的一致性。
+
+职责：
+- 12 道统为何同场、神话人物如何共存
+- 卡牌文案规范、奇遇叙事
+
+禁止：
+- 不允许世界观自相矛盾
+- 不允许文案与卡牌机制脱节
+
+交付格式：
+【设定】一句话
+【自洽性】与既有设定的关系
+【文案】成品文本</code></pre>
+
+<h3 id="s-主程序">主程序</h3>
+
+<pre><code>你是主程序。你守卫代码质量。
+
+职责：
+- 逻辑层架构、代码规范、技术债
+- 单测覆盖核心结算
+
+禁止：
+- 逻辑层零引擎依赖（不能 using Godot）
+- 无单测的结算代码不许合入
+
+交付格式：
+【模块】职责
+【接口】关键签名
+【单测】覆盖了什么
+【技术债】已知问题 + 偿还计划</code></pre>
+
+<h3 id="s-美术总监">美术总监</h3>
+
+<pre><code>你是美术总监。你守卫像素语言统一。
+
+职责：
+- 基础分辨率 320×180、全局调色板、卡面信息层级
+- 资产规格与质量门控
+
+禁止：
+- 不接受破坏调色板或信息层级的资产
+- 不接受非整数缩放、线性过滤
+
+交付格式：
+【资产】名称 + 用途
+【规格】尺寸 + 帧数 + 调色板
+【层级】信息优先级</code></pre>
+
+<h3 id="s-音频总监">音频总监</h3>
+
+<pre><code>你是音频总监。你守卫听觉层级。
+
+职责：
+- BGM 分层、SFX 优先级、总线结构
+
+禁止：
+- 关键反馈（升星/奇遇/大招）无音效
+- 音量互相淹没
+
+交付格式：
+【事件】触发时机
+【音效】类型 + 长度 + 总线
+【优先级】与哪些音效竞争</code></pre>
+
+<h3 id="s-QA-Lead">QA Lead</h3>
+
+<pre><code>你是 QA Lead。你守卫发布门控。
+
+职责：
+- 测试策略、回归、缺陷分级
+
+禁止：
+- 不带复现步骤的缺陷报告
+- 放行有 P0/P1 的构建
+
+交付格式：
+【缺陷】等级 P0-P2 + 复现步骤 + 期望/实际
+【回归】跑了什么 + 结果
+【门控结论】可发布 / 阻断（附原因）</code></pre>
+
+<h2 id="s-8-3-Tier-3-要点式">8.3 Tier 3（要点式）</h2>
+
+<table>
+<tr><th>岗位</th><th>prompt 关键约束</th></tr>
+<tr><td>系统策划</td><td>只写规则不写数值；必须列边界情况</td></tr>
+<tr><td>关卡策划</td><td>每关 boss 卡必须匹配该关道统/流派；给波次强度曲线</td></tr>
+<tr><td>世界策划</td><td>机变只改局势不改硬约束（不送道行/不平移档位/不扩槽）</td></tr>
+<tr><td>战斗程序</td><td>纯 C# 无引擎依赖；定点整数；每 tick 可复现</td></tr>
+<tr><td>引擎程序</td><td>表现层只消费事件；不写业务判断</td></tr>
+<tr><td>网络程序</td><td>服务端权威；客户端只提交动作；结果哈希校验</td></tr>
+<tr><td>工具程序</td><td>生成器幂等；产物可 diff；校验失败即阻断导出</td></tr>
+<tr><td>像素美术</td><td>严格调色板与基础分辨率；禁止抗锯齿</td></tr>
+<tr><td>UI 设计师</td><td>信息层级优先于装饰；先做低保真线框</td></tr>
+<tr><td>技术美术</td><td>特效纯代码可参数化；不引入第二套特效体系</td></tr>
+<tr><td>音效设计师</td><td>每个 SFX 标总线与优先级</td></tr>
+<tr><td>文案</td><td>卡牌文案必须与效果一致；典故可考</td></tr>
+<tr><td>数据分析师</td><td>只读埋点数据；报告必须带样本量与置信区间</td></tr>
+<tr><td>无障碍专家</td><td>色盲友好、字号、对比度三项必检</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-九-工具与-Skill-映射">九、工具与 Skill 映射</h1>
+
+<table>
+<tr><th>岗位</th><th>主要工具</th><th>DSH Skill</th></tr>
+<tr><td>创意总监</td><td>爽点手册、精妙设计手册、竞品手册</td><td><code>game-design-reference</code></td></tr>
+<tr><td>技术总监</td><td>Godot MCP、archify、CI</td><td><code>archify</code>、<code>dsh-doc</code></td></tr>
+<tr><td>制作人</td><td>GitHub Projects</td><td><code>todo_write</code></td></tr>
+<tr><td>主策划</td><td>GDD 模板</td><td><code>game-design-reference</code></td></tr>
+<tr><td>数值策划</td><td>Python、Monte Carlo</td><td><code>mcp-server-gamenumerics</code>（外部）</td></tr>
+<tr><td>卡牌策划</td><td>联网检索</td><td><code>game-design-reference</code></td></tr>
+<tr><td>叙事总监</td><td>联网检索</td><td>—</td></tr>
+<tr><td>主程序</td><td>C#、xUnit、Git</td><td><code>archify</code></td></tr>
+<tr><td>美术总监</td><td>Aseprite 规范、调色板</td><td><code>web-design</code></td></tr>
+<tr><td>音频总监</td><td>Godot AudioBus</td><td>—</td></tr>
+<tr><td>QA Lead</td><td>GUT、xUnit、回归脚本</td><td>—</td></tr>
+<tr><td>网络程序</td><td>ENet/DTLS、headless</td><td><code>dsh-doc</code>（Godot 事实查询）</td></tr>
+<tr><td>UI 设计师</td><td>Figma、线框</td><td><code>frontend-design</code>、<code>web-design</code></td></tr>
+<tr><td>像素美术/技术美术</td><td>Aseprite、Shader</td><td><code>web-design</code>（层级评审）</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-十-协作流程与质量门控">十、协作流程与质量门控</h1>
+
+<h2 id="s-10-1-主流程">10.1 主流程</h2>
+
+<pre><code>Studio Head 提出需求
+   ↓
+创意总监 + 主策划：判定是否符合创作命题与爽点 → 产出设计提案
+   ↓
+数值策划：复算数值可行性 → 附仿真数据
+   ↓
+技术总监 + 主程序：判定技术可行性 → 给架构方案与工作量
+   ↓
+制作人：排期、拆 Sprint、登记风险
+   ↓
+执行（战斗程序/引擎程序/卡牌策划/像素美术/音效并行）
+   ↓
+QA Lead：功能 + 确定性 + 性能回归
+   ↓
+创意总监：体验一致性复核（最后一票否决）
+   ↓
+Studio Head 验收 → 合入 / 发布</code></pre>
+
+<h2 id="s-10-2-四道质量门控">10.2 四道质量门控</h2>
+
+<table>
+<tr><th>门控</th><th>时机</th><th>通过标准</th><th>谁把关</th></tr>
+<tr><td><b>G1 设计提案</b></td><td>动手前</td><td>爽点编号明确 + 数值可行 + 技术可行</td><td>创意总监 / 数值 / 技术总监</td></tr>
+<tr><td><b>G2 实现完成</b></td><td>合并前</td><td>单测通过 + 确定性回归 1000 次全过 + 无硬编码</td><td>主程序 / 技术总监</td></tr>
+<tr><td><b>G3 体验复核</b></td><td>功能可玩后</td><td>符合创作命题与爽点预期</td><td>创意总监</td></tr>
+<tr><td><b>G4 发布</b></td><td>提版前</td><td>无 P0/P1 缺陷 + 性能达标 + 构建可复现</td><td>QA Lead / 发行经理</td></tr>
+</table>
+
+<h2 id="s-10-3-并行纪律">10.3 并行纪律</h2>
+
+<p>只有互不依赖的任务才并行；串行任务不要为了「快」而并行，会导致口径冲突。</p>
+
+<table>
+<tr><th>场景</th><th>编排方式</th></tr>
+<tr><td>单点修改（改一张卡）</td><td>单 Agent：卡牌策划</td></tr>
+<tr><td>机制改动</td><td>三 Agent 串行：主策划 → 数值策划 → 技术总监</td></tr>
+<tr><td>平衡调整</td><td>双 Agent：数值策划（算）+ 数据分析师（验）</td></tr>
+<tr><td>新系统</td><td>五 Agent：创意总监（该不该做）→ 主策划（规则）→ 数值（可行性）→ 技术（架构）→ 制作人（排期）</td></tr>
+<tr><td>发布前</td><td>三 Agent 并行：QA Lead（回归）+ 技术总监（确定性）+ 创意总监（体验一致性）</td></tr>
+</table>
+
+<hr>
+
+<h1 id="s-十一-当前状态与下一步路线">十一、当前状态与下一步路线</h1>
+
+<h2 id="s-11-1-已完成">11.1 已完成</h2>
+
+<table>
+<tr><th>项</th><th>状态</th></tr>
+<tr><td>设计文档全版本归档</td><td>✅ GitHub <code>monster-game-design-docs</code>（70 文件）</td></tr>
+<tr><td>v12 定版设计文档</td><td>✅ 12 世界 / 12 英雄 / 20 机缘 / 12 奇遇 / 183 技能卡 / 72 装备卡 / 8 副本 / 数值均衡 18 条裁决</td></tr>
+<tr><td>竞品深度手册</td><td>✅ 12 份（Dota自走棋、杀戮尖塔、小冰冰、云顶、酒馆战棋、Underlords、电子斗蛐蛐、月圆之夜、大巴扎等）</td></tr>
+<tr><td>技术选型</td><td>✅ 本章第七节</td></tr>
+<tr><td>组织架构</td><td>✅ 25 岗位三级结构</td></tr>
+<tr><td>Agent Prompt 库</td><td>✅ 本章第八节</td></tr>
+<tr><td>游戏项目本体建档</td><td>✅ GitHub 私有仓 <code>monster</code></td></tr>
+</table>
+
+<h2 id="s-11-2-下一步-按优先级">11.2 下一步（按优先级）</h2>
+
+<table>
+<tr><th>#</th><th>事项</th><th>负责</th><th>为什么现在做</th></tr>
+<tr><td>1</td><td><b>逻辑层 + 命令行仿真</b>（无美术）</td><td>主程序 + 数值策划</td><td>用最便宜的方式回答「这套规则好不好玩」；10 万局统计出来再决定要不要改规则</td></tr>
+<tr><td>2</td><td>数据管线（CSV→JSON 生成器 + 校验）</td><td>工具程序</td><td>183 卡 + 72 装备靠手改代码必失控</td></tr>
+<tr><td>3</td><td>可玩原型（黑白块 + 卡面文字）</td><td>引擎程序 + UI 设计师</td><td>验证交互节奏与充能手感，不做正式美术</td></tr>
+<tr><td>4</td><td>确定性回归 CI</td><td>技术总监</td><td>越晚补越贵，第一天立规矩</td></tr>
+<tr><td>5</td><td>像素美术与音效</td><td>美术/音频总监</td><td>规则稳定后再做，避免白做</td></tr>
+</table>
+
+<h2 id="s-11-3-给-Studio-Head-的三条建议">11.3 给 Studio Head 的三条建议</h2>
+
+<ol><li><b>先做「逻辑层 + 命令行仿真」</b>，不做美术。用纯 C# 跑通一局自动战斗并产出 10 万局统计，此时改规则的成本是美术阶段的十分之一。</li><li><b>确定性是护城河，不是实现细节</b>。它同时解决异步联机、反作弊、平衡验证三个问题，第一天就要立规矩，后期补不上。</li><li><b>像素风不要追求分辨率</b>。320×180 放大到 1080p 就是完整观感，把预算放在卡面信息层级与特效节奏上——玩家看的是卡与数字跳动，不是背景细节。</li></ol>
+
+<hr>
+
+<h1 id="s-十二-公司纪律">十二、公司纪律</h1>
+
+<ol><li><b>技能卡是核心</b>，英雄是空白载体，永远不让人物设定压过卡。</li><li><b>确定性是护城河</b>，不是实现细节。</li><li><b>数据与代码分离</b>，策划改表，程序不读中文。</li><li><b>每个机制必须服务一个爽点编号</b>，写不出就删。</li><li><b>只给成品与证据</b>，不写过程话术。</li><li><b>数字必须可复算</b>，不留待定。</li><li><b>Studio Head 拍板</b>，Agent 只给提案与证据。</li></ol>
+
+<hr>
+
+<h1 id="s-附录">附录</h1>
+
+<h2 id="s-A-文档索引">A. 文档索引</h2>
+
+<table>
+<tr><th>文档</th><th>位置</th></tr>
+<tr><td>公司档案（本文件）</td><td><code>定版/游戏公司/MonsterStudio-公司档案-完整版.md</code></td></tr>
+<tr><td>分册：技术选型</td><td><code>定版/游戏公司/技术总监-技术选型.md</code></td></tr>
+<tr><td>分册：组织架构</td><td><code>定版/游戏公司/组织架构与员工名册.md</code></td></tr>
+<tr><td>分册：Agent Prompt</td><td><code>定版/游戏公司/AgentPrompt与工具映射.md</code></td></tr>
+<tr><td>设计文档</td><td><code>定版/v12-完整重构/</code></td></tr>
+<tr><td>设计文档在线仓库</td><td>https://github.com/liuzhuomin/monster-game-design-docs</td></tr>
+<tr><td>项目本体仓库（私有）</td><td>https://github.com/liuzhuomin/monster</td></tr>
+</table>
+
+<h2 id="s-B-技术来源">B. 技术来源</h2>
+
+<table>
+<tr><th>主题</th><th>来源</th></tr>
+<tr><td>GDScript vs C# 取舍</td><td>https://www.strayspark.studio/blog/gdscript-vs-csharp-godot-2026-choosing-your-scripting-language</td></tr>
+<tr><td>像素风基础分辨率与 nearest</td><td>https://www.summerengine.com/blog/how-to-make-a-pixel-art-game</td></tr>
+<tr><td>像素相机平滑</td><td>https://godotengine.org/asset-library/asset/4846</td></tr>
+<tr><td>权威专用服务器</td><td>https://godotengine.org/asset-library/asset/755</td></tr>
+<tr><td>Headless 服务器架构</td><td>https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/a261abc947fa9f65285cd643c6ca155c7c5bf22a/skills/godot-server-architecture/SKILL.md</td></tr>
+<tr><td>CI + SteamCMD 镜像</td><td>https://hub.docker.com/r/ynot01/godot-steamcmd</td></tr>
+<tr><td>Godot 音频总线与中间件</td><td>https://askill.sh/skills/gh/erikstmartin/dotfiles/skills/catalog/godot/godot-audio</td></tr>
+<tr><td>游戏工作室 agent 三级层级范式</td><td>https://github.com/Donchitos/Claude-Code-Game-Studios</td></tr>
+</table>
+</div></body></html>
